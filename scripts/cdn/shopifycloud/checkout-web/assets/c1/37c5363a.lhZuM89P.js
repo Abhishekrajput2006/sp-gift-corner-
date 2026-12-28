@@ -1,0 +1,1 @@
+import{Kt as e}from"./630ba094.u-9_DnRH.js";function t(t,n,r){e(()=>{t&&r&&t.recordPresentation({component:n,displayLabel:r})},[n,r,t])}export{t};

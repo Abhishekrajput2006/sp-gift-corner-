@@ -1,0 +1,1 @@
+function e(e,t){if(!e)return!1;let{countryCode:n}=e.billingAddress.address;return!e.billingAddressValid||!n||!t?.includes(n)}export{e as t};

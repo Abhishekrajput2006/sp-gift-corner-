@@ -1,0 +1,1 @@
+import{_ as e}from"./4509beb0.DkR3a2dy.js";import{Dh as t}from"./6ec9a0fa.axU_Ialu.js";var n=class extends e{constructor(e){super(`Checkout identifier is missing`,e),this.name=`ShopPayCheckoutIdentifierMissingError`}},r=class extends t{constructor(...e){super(...e),this.name=`ShopPayRenderError`}};export{r as n,n as t};

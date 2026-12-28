@@ -1,0 +1,1 @@
+import{Bt as e,Wt as t,qt as n}from"./630ba094.u-9_DnRH.js";function r(r,i){n(()=>{if(!i)return;let n=t(()=>{let t=r.value;e(()=>i(t))});return()=>{n(),i(!1)}},[r,i])}export{r as t};

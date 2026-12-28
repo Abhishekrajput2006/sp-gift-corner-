@@ -1,0 +1,1 @@
+var e=/[\w-]+/,t=/\d+/;function n(t,n,r=e){return typeof t==`string`&&RegExp(`^gid://shopify/${n}/${r.source}$`).test(t)}export{n,t};

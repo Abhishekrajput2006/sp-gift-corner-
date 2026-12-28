@@ -1,0 +1,1 @@
+var e={tax:`TAX_NEW_TAX_MUST_BE_ACCEPTED`,amount:`PAYMENTS_UNACCEPTABLE_PAYMENT_AMOUNT`};export{e as t};
