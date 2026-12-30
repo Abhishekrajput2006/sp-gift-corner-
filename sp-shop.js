@@ -16,6 +16,9 @@ document.head.append(el('style',`
 // product page: photo preview + add to cart
 const form=$('.hc-form');
 if(form){
+ const updatePrice=()=>{const selected=$('.hc-size input:checked',form);if(!selected)return;const label=selected.closest('.hc-size');const price=$('.hc-size__price',label);const display=$('.hc-price');if(price&&display)display.textContent=price.textContent.trim();const variant=$('[data-hc-variant]',form);if(variant)variant.value=selected.value;};
+ $$('.hc-size input',form).forEach(i=>i.addEventListener('change',updatePrice));updatePrice();
+
  const inputs=$$('input[type=file]',form),count=$('[data-hc-count]',form),err=$('[data-hc-photo-error]',form);
  const done=()=>inputs.filter(i=>i.parentElement.dataset.thumb).length;
  const update=()=>{count&&(count.textContent=done()+'/'+inputs.length);err.style.display=done()<inputs.length&&err.dataset.show?'block':'none'};
@@ -23,7 +26,7 @@ if(form){
  form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();
   if(done()<inputs.length){err.dataset.show=1;update();return}
   const size=$('.hc-size input:checked',form).closest('label'),cart=get('spCart',[]);
-  cart.push({title:$('.hc-title').textContent.trim(),size:$('.hc-size__name',size).textContent,price:+$('.hc-size__price',size).textContent.replace(/[^\d.]/g,'').replace(/^\./,''),img:$('.hc-main-image').getAttribute('src'),photos:inputs.length,thumb:inputs[0].parentElement.dataset.thumb});
+  cart.push({personal:window.spPersonalData?window.spPersonalData():null,title:$('.hc-title').textContent.trim(),size:$('.hc-size__name',size).textContent,price:+$('.hc-size__price',size).textContent.replace(/[^\d.]/g,'').replace(/^\./,''),img:$('.hc-main-image').getAttribute('src'),photos:inputs.length,thumb:inputs[0].parentElement.dataset.thumb});
   if(set('spCart',cart))location.href='cart.html';
  },true);
 }
@@ -32,9 +35,9 @@ const box=$('#sp-cart');
 const draw=()=>{const c=get('spCart',[]);box.replaceChildren();
  if(!c.length){const a=el('a','Frames dekhiye');a.href='collections-all.html';box.append(el('p','Cart khali hai.'),a);return}
  c.forEach((p,n)=>{const r=el('div','','sp-row'),m=el('img'),x=el('button','Remove','sp-btn');m.src=p.thumb||p.img;
-  x.onclick=()=>{c.splice(n,1);set('spCart',c);draw()};r.append(m,el('div',`${p.title} | ${p.size} | Rs. ${p.price} | ${p.photos} photos`),x);box.append(r)});
+  x.onclick=()=>{c.splice(n,1);set('spCart',c);draw()};r.append(m,el('div',`${p.title} | ${p.size} | Rs. ${p.price} | ${p.photos} photos${p.personal?' | '+Object.entries(p.personal).map(([k,v])=>k+': '+v).join(', '):''}`),x);box.append(r)});
  const total=c.reduce((s,p)=>s+p.price,0),b=el('button','Order on WhatsApp','sp-btn');
- b.onclick=()=>{const u=get('spUser',null);window.open('https://wa.me/918873295280?text='+encodeURIComponent('Order - SP Gift Corner\n'+c.map(p=>`${p.title}, ${p.size}, Rs. ${p.price}, ${p.photos} photos`).join('\n')+`\nTotal: Rs. ${total}`+(u?`\nName: ${u.name}, Mobile: ${u.mobile}`:'')+'\nPhotos isi chat me bhej raha/rahi hoon.'),'_blank')};
+ b.onclick=()=>{const u=get('spUser',null);window.open('https://wa.me/918873295280?text='+encodeURIComponent('Order - SP Gift Corner\n'+c.map(p=>`${p.title}, ${p.size}, Rs. ${p.price}, ${p.photos} photos${p.personal?' | '+Object.entries(p.personal).map(([k,v])=>k+': '+v).join(', '):''}`).join('\n')+`\nTotal: Rs. ${total}`+(u?`\nName: ${u.name}, Mobile: ${u.mobile}`:'')+'\nPhotos isi chat me bhej raha/rahi hoon.'),'_blank')};
  box.append(el('h2','Total: Rs. '+total),el('p','Order bhejne ke baad apni original photos WhatsApp chat me attach kijiye.'),b)};
 if(box)draw();
 // account (saved only in this browser)

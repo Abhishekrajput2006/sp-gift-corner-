@@ -2,7 +2,15 @@ const SP_FRAMES={"customize-photo-frame-copy-1":[6,[[31,33.6,69.7,66.9]]],"famil
 function spDemo(inputs,update){
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const [frame,rects]=SP_FRAMES[location.pathname.split('/').pop().replace(/^product-|\.html$/g,'')]||[null,[]];
-if(!rects.length)return;
+if(!rects.length){
+ if(!document.body.dataset.extraFrame)return;
+ const box=inputs[0].parentElement, input=inputs[0];
+ const updateBox=()=>update();
+ input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,800/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);box.dataset.thumb=url;box.style.backgroundImage=`url(${url})`;box.classList.add('sp-full');updateBox()};im.src=reader.result};reader.readAsDataURL(f)});
+ box.querySelector('.hc-upload__remove').onclick=()=>{delete box.dataset.thumb;box.style.backgroundImage='';box.classList.remove('sp-full');input.value='';updateBox()};
+ box.querySelector('.hc-upload__edit').onclick=()=>input.click();
+ document.querySelectorAll('[data-hc-preview]').forEach(b=>b.onclick=()=>{const d=document.createElement('dialog');d.className='sp-dlg';const img=document.createElement('img');img.src=box.dataset.thumb||document.querySelector('.hc-main-image').src;img.style.maxWidth='100%';img.style.maxHeight='60vh';const close=document.createElement('button');close.type='button';close.textContent='Band karein';close.onclick=()=>d.close();d.append(img,close);document.body.append(d);d.onclose=()=>d.remove();d.showModal()});return;
+}
 while(inputs.length<rects.length){const n=inputs.length+1,c=inputs[n-2].closest('.hc-upload').cloneNode(true),i=c.querySelector('input'),l=c.querySelector('label');
  i.id=i.id.replace(/\d+$/,n);i.name=`properties[Photo ${n}]`;l.htmlFor=i.id;l.textContent='Photo '+n;inputs[n-2].closest('.hc-upload').after(c);inputs.push(i)}
 inputs.splice(rects.length).forEach(i=>i.closest('.hc-upload').remove());
