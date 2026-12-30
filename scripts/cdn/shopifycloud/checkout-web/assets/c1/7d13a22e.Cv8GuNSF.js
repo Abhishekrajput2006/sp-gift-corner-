@@ -1,0 +1,1 @@
+import{pt as e}from"./630ba094.u-9_DnRH.js";function t({children:t}){return e(`div`,{"data-isolated-capture-events":``,"data-isolated-capture-dom-events":``,children:t})}export{t};

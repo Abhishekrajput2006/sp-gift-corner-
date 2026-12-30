@@ -1,0 +1,1 @@
+function e({existing:e,scope:t,next:n}){return[...e.filter(e=>!function(e,t){return e?e===t||e.startsWith(`${t}.`):!1}(e.target,t)),...n]}export{e as t};

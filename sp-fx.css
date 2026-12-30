@@ -1,0 +1,13 @@
+html,body{overflow-x:clip}
+.sp-t{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)!important}
+.sp-l{opacity:0;translate:-70px 0}.sp-r{opacity:0;translate:70px 0}
+@media (hover:hover){
+.hcf-card,.card-wrapper,.hcf-ftile,.hcf-cat__link,.hcf-promo{transition:transform .35s,filter .35s}
+.hcf-card:hover,.card-wrapper:hover,.hcf-ftile:hover,.hcf-cat__link:hover,.hcf-promo:hover{transform:translateY(-8px);filter:drop-shadow(0 12px 14px rgb(68 32 14/.25))}
+.hcf-card img,.card__media img,.hcf-cat__link img,.hcf-ftile img{transition:transform .6s!important}
+.hcf-card:hover img,.card-wrapper:hover .card__media img,.hcf-cat__link:hover img{transform:scale(1.07)}
+.hcf-btn,.hcf-card__btn,.button{transition:scale .25s,filter .25s}
+.hcf-btn:hover,.hcf-card__btn:hover,.button:hover{scale:1.05;filter:brightness(1.1)}
+.header__menu-item{transition:translate .25s}.header__menu-item:hover{translate:0 -3px}
+}
+@media (prefers-reduced-motion:reduce){.sp-l,.sp-r{opacity:1;translate:none}*{transition:none!important}}
